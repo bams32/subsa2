@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBSA - Logement étudiant simple et sûr</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ajout de Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f9fafb;
+        }
+        .mobile-container {
+            max-width: 400px;
+            margin: 32px auto 90px auto;
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(59,130,246,0.07);
+            overflow: hidden;
+            position: relative;
+            padding-bottom: 16px;
+        }
+        .logo-block {
+            text-align: center;
+            margin: 32px 0 10px 0;
+        }
+        .logo-block img {
+            width: 120px;
+            max-width: 80vw;
+            margin: 0 auto 10px auto;
+            display: block;
+            filter: drop-shadow(0 2px 8px #3B82F644);
+        }
+        .main-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        .btn {
+            flex: 1;
+            padding: 13px 0;
+            border-radius: 30px;
+            font-size: 1.08rem;
+            font-weight: 600;
+            border: 2px solid;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.06);
+            background: transparent;
+        }
+        .btn-primary {
+            /* border-color: #3B82F6;
+            color: #3B82F6; */
+                       background: rgba(59, 130, 246, 0.13);
+
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+
+        
+        }
+        .btn-primary:hover {
+            background: rgba(59,130,246,0.1);
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 18px rgba(59,130,246,0.10);
+        }
+        .btn-secondary {
+            border-color: #EC4899;
+            color: #EC4899;
+        }
+        .btn-secondary:hover {
+            background: rgba(236,72,153,0.1);
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 18px rgba(236,72,153,0.10);
+        }
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 30px 25px 30px;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 20px;
+            border: 1.5px solid #e9ecef;
+            font-size: 15px;
+            background: #f8f9fa;
+        }
+        .filter-icon {
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            border: 1.5px solid #e9ecef;
+            transition: background 0.2s;
+        }
+        .filter-icon:hover {
+            background: #e0e7ef;
+        }
+        .filter-menu {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            padding: 16px;
+            z-index: 10;
+            min-width: 200px;
+        }
+        .filter-menu label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #374151;
+        }
+        .filter-menu select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            margin-bottom: 12px;
+        }
+        .filter-menu button {
+            width: 100%;
+            padding: 10px;
+            background: #3B82F6;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .filter-menu button:hover {
+            background: #2563eb;
+        }
+        .icon-bg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px auto;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.13);
+        }
+        .icon-bg.pink {
+            background: rgba(236, 72, 153, 0.13);
+        }
+        .icon-main {
+            font-size: 24px;
+            color: #3B82F6;
+            opacity: 0.85;
+        }
+        .icon-main.pink { color: #EC4899; }
+        .nav-icon {
+            font-size: 22px;
+            opacity: 0.85;
+        }
+        .category-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+        }
+        .category-card:hover {
+            background: #e0e7ef;
+            border-color: #3B82F6;
+            box-shadow: 0 4px 12px rgba(59,130,246,0.10);
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: #fff;
+            border-top: 1px solid #e9ecef;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 1001;
+            padding: 10px 0;
+        }
+        .bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #636e72;
+            min-width: 50px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .bottom-nav .nav-item.active,
+        .bottom-nav .nav-item:hover {
+            background: #f3f4f6;
+            color: #3B82F6;
+        }
+        .bottom-nav .nav-icon {
+            font-size: 22px;
+            opacity: 0.85;
+        }
+        .bottom-nav .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+        @media (max-width: 500px) {
+            .mobile-container, .bottom-nav { max-width: 100vw; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Sélecteur de langue simple -->
+        <div class="language-selector" style="padding: 18px 18px 0 0; text-align: right;">
+            <button class="lang-btn" onclick="changeLanguage('fr')">FR</button>
+            <button class="lang-btn" onclick="changeLanguage('en')">EN</button>
+        </div>
+        <!-- Logo -->
+        <div class="logo-block">
+            <img src="images/Logo.png" alt="Logo SUBSA">
+        </div>
+
+        <!-- Boutons principaux transparents -->
+        <div class="main-buttons">
+<button class="btn btn-primary" onclick="showHousingList()">
+    <i class='bx bx-building-house '></i> Logement
+</button>
+            <button class="btn btn-secondary" onclick="showJobList()">
+                <i class='bx bx-briefcase-alt-2 icon-main pink'></i> Travail
+            </button>
+        </div>
+
+        <!-- Barre de recherche avec filtre -->
+        <div class="search-bar">
+            <i class='bx bx-search icon-main' style="margin-left:8px;"></i>
+            <input type="text" id="searchInput" placeholder="Rechercher sur SUBSA...">
+            <div class="filter-icon" onclick="toggleFilterMenu()">
+                <i class='bx bx-filter-alt icon-main'></i>
+            </div>
+        </div>
+
+        <!-- Menu de filtre -->
+        <div class="filter-menu" id="filterMenu">
+            <label for="ville">Ville :</label>
+            <select id="ville">
+                <option value="">Toutes les villes</option>
+                <option value="Casablanca">Casablanca</option>
+                <option value="Rabat">Rabat</option>
+                <option value="Marrakech">Marrakech</option>
+                <option value="Fès">Fès</option>
+                <option value="Tanger">Tanger</option>
+            </select>
+            <label for="prix">Prix :</label>
+            <select id="prix">
+                <option value="">Tous les prix</option>
+                <option value="0-2000">0 - 2000 MAD</option>
+                <option value="2000-4000">2000 - 4000 MAD</option>
+                <option value="4000+">4000+ MAD</option>
+            </select>
+            <label for="type">Type :</label>
+            <select id="type">
+                <option value="">Tous les types</option>
+                <option value="logement">Logement</option>
+                <option value="travail">Travail</option>
+            </select>
+            <button onclick="applyFilters()">Appliquer</button>
+        </div>
+         <div class="hero-image">
+            <div class="hero-img">
+                <div class="verified-badge">
+                    ✓ Annonces vérifiées
+                </div>
+            </div>
+        </div>
+        <!-- Section Logement -->
+        <p style="text-align:center; color:#3B82F6; font-weight:600; margin-bottom:18px; font-size:15px;">
+            plus de 120 annonces de logement vérifiées
+        </p>
+        <div style="padding:0 30px 30px;">
+            <h2 style="color:#2d3436;margin-bottom:20px;font-size:24px;">Logement</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                <div class="category-card" onclick="alert('Studios à venir !')">
+                    <div class="icon-bg">
+                        <i class='bx bx-door-open icon-main'></i>
+                    </div>
+                    <div style="color:#2d3436;font-weight:600;margin-bottom:5px;">Studios</div>
+                    <div style="color:#636e72;font-size:12px;">Logements individuels</div>
+                </div>
+                <div class="category-card" onclick="alert('Colocation à venir !')">
+                    <div class="icon-bg pink">
+                        <i class='bx bx-group icon-main pink'></i>
+                    </div>
+                    <div style="color:#2d3436;font-weight:600;margin-bottom:5px;">Colocation</div>
+                    <div style="color:#636e72;font-size:12px;">Logements partagés</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Links -->
+        <div style="padding:20px 30px;border-top:1px solid #e9ecef;text-align:center;">
+            <a href="#" style="color:#74b9ff;text-decoration:none;font-size:12px;margin:0 10px;">Conditions d'utilisation</a>
+            <a href="#" style="color:#74b9ff;text-decoration:none;font-size:12px;margin:0 10px;">Politique de confidentialité</a>
+            <a href="#" style="color:#74b9ff;text-decoration:none;font-size:12px;margin:0 10px;">Support</a>
+        </div>
+    </div>
+
+    <!-- Navigation bas simple -->
+    <div class="bottom-nav">
+        <div style="display:flex;justify-content:space-around;align-items:center;padding:0 20px;">
+            <a href="#" class="nav-item active" onclick="setActiveNav(this, 'home')">
+                <i class='bx bx-home-alt-2 nav-icon'></i>
+                <div class="nav-label">Accueil</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showHousingList();setActiveNav(this, 'housing')">
+                <i class='bx bx-building-house nav-icon'></i>
+                <div class="nav-label">Maison</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showJobList();setActiveNav(this, 'job')">
+                <i class='bx bx-briefcase-alt-2 nav-icon pink'></i>
+                <div class="nav-label">Travail</div>
+            </a>
+            <a href="#" class="nav-item" onclick="alert('Fonction Publier à venir');setActiveNav(this, 'publish')">
+                <i class='bx bx-plus-circle nav-icon green'></i>
+                <div class="nav-label">Publier</div>
+            </a>
+        </div>
+    </div>
+</body>
+    <script src="script.js"></script>
+</body>
+</html>
